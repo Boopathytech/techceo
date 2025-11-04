@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./logoicon.png" type="image/svg+xml">
+    <title>CEO TECH - Final Year & Mini Projects</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Embedded CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #000000, #2a5298);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-brand img {
+            height: 70px;
+            width: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .nav-brand img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-brand h2 {
+            font-size: 1.7rem;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #00d4ff;
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Login Button */
+        .login-btn {
+            background: #00d4ff;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 212, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .login-btn:hover {
+            background: #00b0d4;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(42, 82, 152, 0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%233498db" width="1200" height="600"/><path fill="%232c3e50" d="M0,300 Q300,100 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 180px 20px 120px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .cta-btn {
+            background: #6bdcff;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 121, 190, 0.74);
+            margin: 0 10px;
+        }
+
+        .cta-btn:hover {
+            background: #00eeff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 117, 163, 0.63);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+
+        .cta-btn.secondary:hover {
+            background: white;
+            color: #1e3c72;
+        }
+
+        section {
+            padding: 100px 5%;
+            max-width: 0 auto;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.8rem;
+            color: #000000;
+            position: relative;
+        }
+        h3 {
+            text-align: center;
+            margin-bottom: 0.2rem;
+            font-size: 1.8rem;
+            color: #ffffff;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: #00d4ff;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            border-radius: 20px;
+            padding: 4rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            margin: 80px auto;
+            max-width: 1200px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .about-text img {
+            display: block;
+            margin: 2rem auto 0;
+            max-width: 400px;
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Project Categories */
+        .project-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #00d4ff, #1e3c72);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .category-card i {
+            font-size: 3.5rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover i {
+            color: #00d4ff;
+            transform: scale(1.1);
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .category-card p {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .inquiry-btn {
+            background: #1e3c72;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .inquiry-btn:hover {
+            background: #00d4ff;
+            transform: scale(1.05);
+        }
+
+        /* Course Section */
+        .course-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .course-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #28a745, #1e3c72);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .course-card i {
+            font-size: 3.5rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .course-card:hover i {
+            color: #28a745;
+            transform: scale(1.1);
+        }
+
+        .course-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .course-card p {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .enroll-btn {
+            background: #28a745;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .enroll-btn:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        /* Internship Section */
+        .internship-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .internship-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .internship-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #1e3c72);
+        }
+
+        .internship-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .internship-card i {
+            font-size: 3.5rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .internship-card:hover i {
+            color: #ff6b6b;
+            transform: scale(1.1);
+        }
+
+        .internship-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .internship-card p {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .apply-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .apply-btn:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features {
+            background: #1e3c72;
+            color: white;
+            margin: 50px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0;
+        }
+
+        .feature-item {
+            padding: 3rem;
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .feature-item:last-child {
+            border-right: none;
+        }
+
+        .feature-item i {
+            font-size: 3rem;
+            color: #00d4ff;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        #contact-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        #contact-form input, #contact-form textarea, #contact-form select {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        #contact-form input:focus, #contact-form textarea:focus, #contact-form select:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+
+        #contact-form button {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        #contact-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 60, 114, 0.3);
+        }
+
+        /* Footer - Enhanced */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 4rem 5% 2rem;
+            margin-top: 100px;
+            font-size: 0.95rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: #00d4ff;
+            border-radius: 2px;
+        }
+
+        .footer-col p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-col ul li a:hover {
+            color: #00d4ff;
+            transform: translateX(5px);
+        }
+
+        .footer-col ul li a i {
+            font-size: 0.9rem;
+            color: #00d4ff;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .contact-item i {
+            color: #00d4ff;
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #222;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #00d4ff;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Footer Bottom - Only Logos */
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 1.5rem;
+            text-align: center;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-logo {
+            height: 36px;
+            width: auto;
+            filter: brightness(0) invert(1);
+            transition: all 0.3s;
+            opacity: 0.8;
+        }
+
+        .payment-logo:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+            filter: brightness(0) invert(1) drop-shadow(0 4px 8px rgba(255,255,255,0.3));
+        }
+
+        /* Responsive Footer */
+        @media (max-width: 768px) {
+            .footer-bottom {
+                padding: 1.2rem 5%;
+            }
+
+            .payment-methods {
+                gap: 14px;
+            }
+
+            .payment-logo {
+                height: 32px;
+            }
+
+            .nav-brand h2 {
+                font-size: 1.4rem;
+            }
+
+            .nav-brand img {
+                height: 36px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-brand h2 {
+                font-size: 1.2rem;
+            }
+
+            .nav-brand img {
+                height: 50px;
+            }
+
+            .payment-logo {
+                height: 28px;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .about-text img {
+                max-width: 100%;
+            }
+
+            .course-categories, .internship-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #1e3c72;
+                flex-direction: column;
+                padding: 1rem 0;
+                display: none;
+                align-items: center;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 150px 20px 100px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .project-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .feature-item:last-child {
+                border-bottom: none;
+            }
+
+            .login-btn {
+                margin-top: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cta-btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .about {
+                padding: 2rem;
+            }
+
+            .footer-col h4 {
+                font-size: 1.1rem;
+            }
+
+            .about-text img {
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation with Logo -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <!-- Professional Logo (Replace with your actual logo URL) -->
+            <img src="./logoicon.png" alt="Project Sale Center Logo">
+            <h3>CEO TECH</h3>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#internships">Internships</a></li>
+            <li><a href="https://certificate.ceotech.in/">Certificate Verifier</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact-info">Contact</a></li>
+            <li>
+                <a href="#" class="login-btn" onclick="openLoginModal()">
+                    Login
+                </a>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Premium Projects</h1>
+                <p>Get complete final year & mini projects with project kit, source code, documentation, presentation, and <strong>Project Completion Certificate</strong></p>
+                 <a class="cta-btn" href="https://url.ceotech.in/shorturl" >Explore Product</a>
+              <!--  <button class="cta-btn secondary" onclick="scrollToSection('contact')">Get Instant Quote</button> -->
+            </div>
+            <div class="hero-image">
+                <img src="./image.png" alt="Example of a Premium Tech Project">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Why Choose Project Center?</h3>
+                <p>We are a trusted platform delivering high-quality, ready-to-submit academic projects since 2023. Our team of experienced developers and engineers creates projects that meet university standards and help students achieve excellent grades.</p>
+                <p>Every project includes complete source code, detailed documentation (80+ pages), professional PPT presentation, <strong>Project Completion Certificate</strong>, and 6 months of free support.</p>
+                <img src="Sample Certificate.jpg" alt="Sample Project Completion Certificate">
+                <p>Our mission is to reduce academic stress and help students focus on learning rather than struggling with project development.</p>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Student Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Expert Developers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6 Month</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Categories -->
+    <section id="projects">
+        <h2>Available Project Categories</h2>
+        <div class="project-categories">
+            <!-- IoT & Networking -->
+            <div class="category-card">
+                <i class="fas fa-network-wired"></i>
+                <h3>IoT & Networking</h3>
+                <p>Smart automation, industrial IoT monitoring, wireless sensor networks, MQTT protocols, ESP32 projects, network security systems</p>
+             <!--   <button class="inquiry-btn">Get Quote</button> -->
+            </div>
+
+            <!-- Embedded Systems -->
+            <div class="category-card">
+                <i class="fas fa-microchip"></i>
+                <h3>Embedded Systems</h3>
+                <p>Arduino, ESP8266 ,ESP32 ,STM32, PIC microcontroller, real-time operating systems, device drivers, sensor interfacing, robotics control</p>
+             <!--   <button class="inquiry-btn">Get Quote</button> -->
+            </div>
+
+            <!-- Robotics & AI ML -->
+            <div class="category-card">
+                <i class="fas fa-robot"></i>
+                <h3>Robotics & AI/ML</h3>
+                <p>Computer vision with OpenCV, deep learning, TensorFlow, object detection, voice recognition, autonomous navigation, reinforcement learning</p>
+                <!-- <button class="inquiry-btn">Get Quote</button> -->
+            </div>
+
+            <!-- AR & VR -->
+            <div class="category-card">
+                <i class="fas fa-vr-cardboard"></i>
+                <h3>AR & VR</h3>
+                <p>Unity 3D, augmented reality apps, virtual tours, 360-degree experiences, gesture recognition, immersive training simulations</p>
+               <!-- <button class="inquiry-btn">Get Quote</button> -->
+            </div>
+
+            <!-- Android & Web -->
+            <div class="category-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Android & Web</h3>
+                <p>React Native, Flutter, C#, PHP, Node.js, Django, React.js, full-stack MERN, e-commerce, social media apps, API integration</p>
+              <!--  <button class="inquiry-btn">Get Quote</button> -->
+            </div>
+
+            <!-- 3D Design -->
+            <div class="category-card">
+                <i class="fas fa-cube"></i>
+                <h3>3D Design</h3>
+                <p>Blender, 3D printing models, product design, animation, architectural visualization, mechanical assemblies</p>
+              <!--  <button class="inquiry-btn">Get Quote</button> -->
+            </div>
+
+            <!-- Mechanical -->
+            <div class="category-card">
+                <i class="fas fa-cogs"></i>
+                <h3>Mechanical</h3>
+                <p>pneumatic systems, hydraulic machines, thermal engineering, manufacturing processes, prototype development</p>
+             <!--   <button class="inquiry-btn">Get Quote</button> -->
+            </div>
+
+            <!-- Electrical -->
+            <div class="category-card">
+                <i class="fas fa-plug"></i>
+                <h3>Electrical</h3>
+                <p>Power systems, renewable energy, solar tracking, smart grid, PLC programming, SCADA systems, motor control, circuit simulation</p>
+            <!--    <button class="inquiry-btn">Get Quote</button> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Section -->
+    <section id="courses">
+        <h2>Available Courses</h2>
+        <div class="course-categories">
+            <!-- Python Programming -->
+            <div class="course-card">
+                <i class="fas fa-python"></i>
+                <h3>Python Programming</h3>
+                <p>Beginner to advanced Python course covering data structures, OOP, libraries like NumPy, Pandas, and real-world projects.</p>
+                <a href="#contact-info" class="enroll-btn" onclick="scrollToSection('#contact-info')">Enroll Now</a>
+            </div>
+
+            <!-- Web Development -->
+            <div class="course-card">
+                <i class="fas fa-code"></i>
+                <h3>Web Development</h3>
+                <p>Full-stack web development with HTML, CSS, JavaScript, React, Node.js, and database integration. Build responsive sites.</p>
+                <a href="#contact-info" class="enroll-btn" onclick="scrollToSection('#contact-info')">Enroll Now</a>
+            </div>
+
+            <!-- IoT Fundamentals -->
+            <div class="course-card">
+                <i class="fas fa-wifi"></i>
+                <h3>IoT Fundamentals</h3>
+                <p>Learn IoT basics with Arduino, Raspberry Pi, sensors, cloud connectivity, and smart home applications.</p>
+                <a href="#contact-info" class="enroll-btn" onclick="scrollToSection('#contact-info')">Enroll Now</a>
+            </div>
+
+            <!-- Machine Learning -->
+            <div class="course-card">
+                <i class="fas fa-brain"></i>
+                <h3>Machine Learning</h3>
+                <p>Introduction to ML algorithms, supervised/unsupervised learning, TensorFlow, and practical data science projects.</p>
+                <a href="#contact-info" class="enroll-btn" onclick="scrollToSection('#contact-info')">Enroll Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internship Section -->
+    <section id="internships">
+        <h2>Internship Opportunities</h2>
+        <div class="internship-categories">
+            <!-- Web Development Internship -->
+            <div class="internship-card">
+                <i class="fas fa-code"></i>
+                <h3>Web Development</h3>
+                <p>3-6 months hands-on experience in full-stack development using React, Node.js, and modern web technologies. Stipend provided.</p>
+                <a href="#contact-info" class="apply-btn" onclick="scrollToSection('#contact-info')">Apply Now</a>
+            </div>
+
+            <!-- IoT Internship -->
+            <div class="internship-card">
+                <i class="fas fa-wifi"></i>
+                <h3>IoT Development</h3>
+                <p>Work on real-world IoT projects with ESP32, sensors, and cloud integration. Gain practical skills in smart systems.</p>
+                <a href="#contact-info" class="apply-btn" onclick="scrollToSection('#contact-info')">Apply Now</a>
+            </div>
+
+            <!-- AI/ML Internship -->
+            <div class="internship-card">
+                <i class="fas fa-brain"></i>
+                <h3>AI/ML Engineering</h3>
+                <p>Intern in machine learning projects using Python, TensorFlow, and data analysis. Certificate upon completion.</p>
+                <a href="#contact-info" class="apply-btn" onclick="scrollToSection('#contact-info')">Apply Now</a>
+            </div>
+
+            <!-- Embedded Systems Internship -->
+            <div class="internship-card">
+                <i class="fas fa-circuit-board"></i>
+                <h3>Embedded Systems</h3>
+                <p>Develop firmware for microcontrollers like Arduino and STM32. Focus on hardware-software integration.</p>
+                <a href="#contact-info" class="apply-btn" onclick="scrollToSection('#contact-info')">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-code"></i>
+                <h3>100% Working Code</h3>
+                <p>Tested source code with detailed comments and installation guide</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-file-alt"></i>
+                <h3>Free Documentation</h3>
+                <p>80+ pages IEEE format project report with diagrams & references</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-slideshare"></i>
+                <h3>Free PPT</h3>
+                <p>20+ professional slides for project presentation and viva</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-certificate"></i>
+                <h3>Project Completion Certificate</h3>
+                <p>Official certificate verifying project completion and authenticity</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-headset"></i>
+                <h3>6 Months Support</h3>
+                <p>Free installation help, modifications, and doubt clearance</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section 
+    <section id="contact">
+        <h2>Get Your Project Today</h2>
+        <div class="contact">
+            <form id="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="College/University" required>
+                <select required>
+                    <option value="">Select Project Category</option>
+                    <option>IoT & Networking</option>
+                    <option>Embedded Systems</option>
+                    <option>Robotics & AI/ML</option>
+                    <option>AR & VR</option>
+                    <option>Android & Web</option>
+                    <option>3D Design</option>
+                    <option>Mechanical</option>
+                    <option>Electrical</option>
+                </select>
+                <textarea placeholder="Project Requirements or Specific Needs (Optional)" rows="4"></textarea>
+                <button type="submit">Send Request - Get Quote</button>
+            </form>
+        </div>
+    </section>-->
+
+    <!-- Enhanced Footer -->
+    <footer>
+        <div class="footer-container">
+            <!-- Company Info -->
+            <div class="footer-col">
+                <h4>Project Center</h4>
+                <p> We help students excel with complete, high-quality project solutions since 2023.</p>
+                <p>Delivering excellence in engineering, including B.E, B.Tech, B.Sc, BCA, M.E, M.Tech, MCA, Diploma, and School projects across all domains.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/c_e_o_tech?igsh=ZXl3eTQ5NmJzZWg2"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/+919360320051?text="><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://youtube.com/@ceotechofficial?si=Zr5ujddFxPqumSvq"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#projects">All Projects</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#internships">Internships</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#contact-info">Contact</a></li>
+                    <li><a href="PrivacyPolicy.html">Privacy Policy</a></li>
+                    <li><a href="TermsOfService.html">Terms of Service</a></li>
+                    <li><a href="RefundPolicy.html">Refund Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li>Final Year Projects</li>
+                    <li>Mini Projects</li>
+                    <li>Custom Development</li>
+                    <li>Project Reports</li>
+                    <li>PPT & Documentation</li>
+                    <li>Project Completion Certificate</li>
+                    <li>Installation Support</li>
+                    <li>Online Courses</li>
+                    <li>Internships</li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <div id="contact-info" class="contact-info">
+                    <div class="contact-item">
+                        <p><strong>Email:</strong> ceotech029@gmail.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <p><strong>Phone:</strong> +91 9360320051</p>
+                    </div>
+                    <div class="contact-item">
+                        <p><strong>Support:</strong> +91 4147358439</p>
+                    </div>
+                    <div class="contact-item">
+                        <p><strong>Address:</strong> Tindivanam, TamilNadu, India</p>
+                    </div>
+                    <div class="contact-item">
+                        <p><strong>Working Hours:</strong> Mon-Sun: 09:00 AM to 07:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 2.5rem; border-radius: 15px; width: 90%; max-width: 400px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.1); text-align: center;">
+            <span onclick="closeLoginModal()" style="position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #aaa;">×</span>
+            <h3 style="margin-bottom: 1.5rem; color: #1e3c72;">Login to Your Account</h3>
+            <form id="loginForm" style="display: grid; gap: 1rem;">
+                <input type="email" placeholder="Email" required style="padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;">
+                <input type="password" placeholder="Password" required style="padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;">
+                <button type="submit" style="background: #1e3c72; color: white; padding: 1rem; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 1.1rem;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.querySelector(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Add smooth scrolling to all nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('href');
+                if (target !== '#') {
+                    scrollToSection(target);
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your project request has been sent. We will contact you within 10 minutes with pricing, certificate, and details.');
+            this.reset();
+        });
+
+        // Animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe all animated elements
+        document.querySelectorAll('.category-card, .stat-item, .course-card, .internship-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Inquiry button click - auto-fill category
+        document.querySelectorAll('.inquiry-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.closest('.category-card').querySelector('h3').textContent;
+                const select = document.querySelector('select');
+                const options = Array.from(select.options);
+                const optionToSelect = options.find(option => option.textContent === category);
+                if (optionToSelect) {
+                    select.value = optionToSelect.value;
+                }
+                scrollToSection('#contact');
+            });
+        });
+
+        // Login Modal Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('loginModal');
+            if (e.target === modal) {
+                closeLoginModal();
+            }
+        });
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login successful! Redirecting to dashboard...');
+            closeLoginModal();
+        });
+    </script>
+</body>
+</html>

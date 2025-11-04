@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./logoicon.png" type="image/svg+xml">
+    <title>Refund Policy - CEO TECH</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Global Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #444;
+            background: #f8f9fc;
+            padding: 2rem 5%;
+        }
+
+        /* Refund Policy Container */
+        .refund-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .refund-header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .refund-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .refund-header p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        .refund-header .updated {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Content */
+        .refund-content {
+            padding: 3rem 5%;
+        }
+
+        .refund-section {
+            margin-bottom: 2.8rem;
+        }
+
+        .refund-section h2 {
+            font-size: 1.65rem;
+            color: #1e3c72;
+            margin-bottom: 1.1rem;
+            position: relative;
+            padding-bottom: 0.6rem;
+            font-weight: 600;
+        }
+
+        .refund-section h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3.5px;
+            background: #00d4ff;
+            border-radius: 2px;
+        }
+
+        .refund-section p {
+            margin-bottom: 1rem;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .refund-section ul {
+            margin: 1.2rem 0;
+            padding-left: 1.8rem;
+        }
+
+        .refund-section ul li {
+            margin-bottom: 0.75rem;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .highlight {
+            background: #fff3e0;
+            padding: 1.3rem;
+            border-left: 4px solid #ff9800;
+            border-radius: 0 10px 10px 0;
+            margin: 1.8rem 0;
+            font-weight: 500;
+            color: #1e3c72;
+            font-size: 1.01rem;
+            box-shadow: 0 2px 8px rgba(255, 152, 0, 0.1);
+        }
+
+        .refund-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 1rem;
+        }
+
+        .refund-table th {
+            background: #1e3c72;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .refund-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .refund-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .refund-table .status {
+            font-weight: 600;
+        }
+
+        .status-eligible {
+            color: #2e7d32;
+        }
+
+        .status-not {
+            color: #c62828;
+        }
+
+        .contact-info {
+            background: #f0f7ff;
+            padding: 1.6rem;
+            border-radius: 12px;
+            margin-top: 2.2rem;
+            text-align: center;
+            border: 1px solid #bbdefb;
+        }
+
+        .contact-info p {
+            margin: 0.6rem 0;
+            color: #1e3c72;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .contact-info strong {
+            color: #1565c0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #1e3c72;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-top: 2.5rem;
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+        }
+
+        .back-btn:hover {
+            background: #00d4ff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .back-btn i {
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem 4%;
+            }
+
+            .refund-header {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .refund-header h1 {
+                font-size: 2.3rem;
+            }
+
+            .refund-content {
+                padding: 2.5rem 4%;
+            }
+
+            .refund-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .refund-table {
+                font-size: 0.9rem;
+            }
+
+            .refund-table th, .refund-table td {
+                padding: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .refund-header h1 {
+                font-size: 2rem;
+            }
+
+            .refund-header {
+                padding: 2rem 1rem;
+            }
+
+            .refund-content {
+                padding: 2rem 3%;
+            }
+
+            .refund-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .back-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Standalone Refund Policy - No Nav, No Footer -->
+    <div class="refund-container">
+        <div class="refund-header">
+            <h1>Refund Policy</h1>
+            <p>We want you to be completely satisfied with your project purchase.</p>
+            <p class="updated"><strong>Last Updated: November 03, 2025</strong></p>
+        </div>
+
+        <div class="refund-content">
+            <div class="refund-section">
+                <h2>1. General Policy</h2>
+                <p>Refunds are processed only under specific conditions. Once project files are delivered, no refund is possible due to the digital nature of our products.</p>
+            </div>
+
+            <div class="refund-section">
+                <h2>2. Refund Eligibility Table</h2>
+                <table class="refund-table">
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Refund Status</th>
+                            <th>Time Limit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Payment made, but project not delivered</td>
+                            <td class="status status-eligible">100% Refund</td>
+                            <td>Within 24 hours</td>
+                        </tr>
+                        <tr>
+                            <td>Project delivered, but has critical bugs</td>
+                            <td class="status status-eligible">50% Refund or Free Fix</td>
+                            <td>Within 48 hours of delivery</td>
+                        </tr>
+                        <tr>
+                            <td>Project files already downloaded</td>
+                            <td class="status status-not">No Refund</td>
+                            <td>N/A</td>
+                        </tr>
+                        <tr>
+                            <td>Request after 48 hours</td>
+                            <td class="status status-not">No Refund</td>
+                            <td>N/A</td>
+                        </tr>
+                        <tr>
+                            <td>Student changed mind after delivery</td>
+                            <td class="status status-not">No Refund</td>
+                            <td>N/A</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="refund-section">
+                <h2>3. Critical Issues (Eligible for 50% Refund)</h2>
+                <p>A project is considered to have <strong>critical issues</strong> if:</p>
+                <ul>
+                    <li>Main functionality does not work as demonstrated</li>
+                    <li>Source code fails to compile/run on standard setup</li>
+                    <li>Major features missing from description</li>
+                </ul>
+                <div class="highlight">
+                    Minor cosmetic issues, installation problems due to user environment, or personal preference changes are NOT eligible for refund.
+                </div>
+            </div>
+
+            <div class="refund-section">
+                <h2>4. How to Request a Refund</h2>
+                <p>Follow these steps:</p>
+                <ul>
+                    <li>Email <strong>ceotech029@gmail.com</strong> with your order ID</li>
+                    <li>Attach screenshots/videos of the issue</li>
+                    <li>Our team will respond within 2 hours</li>
+                    <li>Refund processed within 3–5 business days</li>
+                </ul>
+            </div>
+
+            <div class="refund-section">
+                <h2>5. Non-Refundable Items</h2>
+                <ul>
+                    <li>Project files (source code, documentation, PPT)</li>
+                    <li>Project Completion Certificate</li>
+                    <li>Customization or support services</li>
+                    <li>Partial delivery (e.g., documentation only)</li>
+                </ul>
+            </div>
+
+            <div class="refund-section">
+                <h2>6. Free Support Instead of Refund</h2>
+                <p>In most cases, we offer <strong>free fixes</strong> within 6 months instead of refund. This includes:</p>
+                <ul>
+                    <li>Bug fixes</li>
+                    <li>Installation help</li>
+                    <li>Environment setup guidance</li>
+                </ul>
+            </div>
+
+            <div class="refund-section">
+                <h2>7. Contact for Refund Queries</h2>
+                <div class="contact-info">
+                    <p><strong>Email:</strong> ceotech029@gmail.com</p>
+                    <p><strong>Phone:</strong> +91 4147358439</p>
+                    <p><strong>WhatsApp:</strong> +91 9360320051</p>
+                    <p><strong>Support Hours:</strong> 24/7</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-btn">
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
